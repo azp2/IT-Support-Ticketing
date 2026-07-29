@@ -1,0 +1,7 @@
+.git
+.gitignore
+target/classes
+target/test-classes
+*.md
+.idea
+.vscode
