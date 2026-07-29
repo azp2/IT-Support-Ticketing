@@ -22,7 +22,7 @@ public class SummaryController {
 	private EntityManager entityManager;
 
 	@GetMapping("/tickets")
-	@PreAuthorize("hasRole('ADMIN')") // حماية نقطة الملخص للإدمن فقط
+	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<Map<String, Long>> getTicketSummary() {
 		Query query = entityManager.createQuery("SELECT t.status, COUNT(t) FROM Ticket t GROUP BY t.status");
 
