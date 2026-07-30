@@ -1,5 +1,10 @@
 package com.IT.Support.Ticketing.System.project.service.impl;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
 import com.IT.Support.Ticketing.System.project.entity.Ticket;
 import com.IT.Support.Ticketing.System.project.entity.TicketComment;
 import com.IT.Support.Ticketing.System.project.exception.ResourceNotFoundException;
@@ -7,10 +12,6 @@ import com.IT.Support.Ticketing.System.project.repository.TicketCommentRepositor
 import com.IT.Support.Ticketing.System.project.repository.TicketRepository;
 import com.IT.Support.Ticketing.System.project.service.NotificationService;
 import com.IT.Support.Ticketing.System.project.service.TicketCommentService;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class TicketCommentServiceImpl implements TicketCommentService {
@@ -19,7 +20,6 @@ public class TicketCommentServiceImpl implements TicketCommentService {
     private final TicketRepository ticketRepository;
     private final NotificationService notificationService;
 
-    // نستخدم @Qualifier هنا لحقن تطبيق SMS تحديدًا (بينما TicketServiceImpl يحقن التطبيق الافتراضي @Primary وهو الإيميل)
     public TicketCommentServiceImpl(TicketCommentRepository commentRepository,
                                      TicketRepository ticketRepository,
                                      @Qualifier("smsNotification") NotificationService notificationService) {

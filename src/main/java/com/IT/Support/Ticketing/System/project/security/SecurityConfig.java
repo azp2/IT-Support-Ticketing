@@ -33,7 +33,6 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.disable())
 				.authorizeHttpRequests(auth -> auth.requestMatchers("/api/summary/**").hasRole("ADMIN")
 
-						// إدارة الموظفين محصورة على ADMIN و SUPPORT_AGENT فقط (كانت مفتوحة لأي مستخدم مسجل دخول)
 						.requestMatchers("/api/employees/**").hasAnyRole("ADMIN", "SUPPORT_AGENT")
 
 						.requestMatchers("/api/ticket-categories/**").hasAnyRole("ADMIN", "SUPPORT_AGENT")

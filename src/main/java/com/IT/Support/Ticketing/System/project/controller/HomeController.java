@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class HomeController {
 
-	// حقن الخاصية المخصصة المعرّفة في application.properties (ticket.system.welcome-message)
 	@Value("${ticket.system.welcome-message}")
 	private String welcomeMessage;
 

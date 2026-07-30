@@ -1,12 +1,13 @@
 package com.IT.Support.Ticketing.System.project.service.impl;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.IT.Support.Ticketing.System.project.entity.TicketCategory;
 import com.IT.Support.Ticketing.System.project.exception.ResourceNotFoundException;
 import com.IT.Support.Ticketing.System.project.repository.TicketCategoryRepository;
 import com.IT.Support.Ticketing.System.project.service.TicketCategoryService;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class TicketCategoryServiceImpl implements TicketCategoryService {
@@ -19,7 +20,6 @@ public class TicketCategoryServiceImpl implements TicketCategoryService {
 
     @Override
     public TicketCategory createCategory(TicketCategory category) {
-        // قاعدة عمل: اسم التصنيف يجب أن يكون فريدًا (رسالة واضحة بدل خطأ SQL)
         if (categoryRepository.existsByNameIgnoreCase(category.getName())) {
             throw new RuntimeException("Category name already exists: " + category.getName());
         }
@@ -51,7 +51,6 @@ public class TicketCategoryServiceImpl implements TicketCategoryService {
 
     @Override
     public TicketCategory updateCategoryDescription(Long id, String description) {
-        // PATCH جزئي: تحديث الوصف فقط
         TicketCategory existing = getCategoryById(id);
         existing.setDescription(description);
         return categoryRepository.save(existing);

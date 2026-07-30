@@ -1,5 +1,9 @@
 package com.IT.Support.Ticketing.System.project.service.impl;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.IT.Support.Ticketing.System.project.entity.Employee;
 import com.IT.Support.Ticketing.System.project.entity.Ticket;
 import com.IT.Support.Ticketing.System.project.entity.TicketCategory;
@@ -11,9 +15,6 @@ import com.IT.Support.Ticketing.System.project.repository.TicketCategoryReposito
 import com.IT.Support.Ticketing.System.project.repository.TicketRepository;
 import com.IT.Support.Ticketing.System.project.service.NotificationService;
 import com.IT.Support.Ticketing.System.project.service.TicketService;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class TicketServiceImpl implements TicketService {
@@ -23,7 +24,6 @@ public class TicketServiceImpl implements TicketService {
     private final TicketCategoryRepository categoryRepository;
     private final NotificationService notificationService;
 
-    // بدون @Qualifier: يتم حقن التطبيق المعلّم بـ @Primary تلقائيًا (EmailNotificationService)
     public TicketServiceImpl(TicketRepository ticketRepository, EmployeeRepository employeeRepository,
                               TicketCategoryRepository categoryRepository, NotificationService notificationService) {
         this.ticketRepository = ticketRepository;
@@ -39,7 +39,6 @@ public class TicketServiceImpl implements TicketService {
         TicketCategory category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + categoryId));
 
-        // قاعدة عمل: لا يمكن لموظف غير نشط (inactive) فتح تذكرة جديدة
         if (!employee.isActive()) {
             throw new RuntimeException("Inactive employee cannot create a new ticket");
         }
@@ -70,7 +69,6 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public List<Ticket> getMyTickets(String username) {
-        // قاعدة عمل: الموظف يشوف تذاكره الشخصية فقط، بالربط عبر username المسجل بحسابه
         Employee employee = employeeRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("No employee record linked to username: " + username));
         return ticketRepository.findByEmployeeId(employee.getId());

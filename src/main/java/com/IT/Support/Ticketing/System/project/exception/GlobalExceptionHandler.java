@@ -35,8 +35,6 @@ public class GlobalExceptionHandler {
     }
 
 
-    // مهم: يجب أن يُعرَّف قبل/بمعزل عن معالج RuntimeException العام حتى لا يرجع 400 بدل 403
-    // (AccessDeniedException هي RuntimeException، فبدون هذا المعالج الصريح كانت ستُعامل كخطأ 400)
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, String>> handleAccessDeniedException(AccessDeniedException ex) {
         Map<String, String> errorResponse = new HashMap<>();

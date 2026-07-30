@@ -26,7 +26,6 @@ public class DataInitializer {
 	@Order(1)
 	public CommandLineRunner initDefaultUsers(UserDetailsManager userDetailsManager, PasswordEncoder passwordEncoder) {
 		return args -> {
-			// يفحص إذا حساب الإدمن موجود، إذا مو موجود ينشئ الحسابات
 			if (!userDetailsManager.userExists("admin_user")) {
 
 				UserDetails admin = User.withUsername("admin_user").password(passwordEncoder.encode("password"))
@@ -50,7 +49,6 @@ public class DataInitializer {
 		};
 	}
 
-	// بيانات تجريبية لكيانات العمل (كانت غير موجودة إطلاقًا سابقًا، فقط مستخدمو الأمان كانوا يُزرعون)
 	@Bean
 	@Order(2)
 	public CommandLineRunner initSampleBusinessData(EmployeeRepository employeeRepository,
@@ -58,7 +56,7 @@ public class DataInitializer {
 			TicketCommentRepository commentRepository) {
 		return args -> {
 			if (employeeRepository.count() > 0) {
-				return; // البيانات موجودة مسبقًا، لا نكررها
+				return;
 			}
 
 			Employee khalid = new Employee();
@@ -133,7 +131,7 @@ public class DataInitializer {
 			c1.setTicket(t1);
 			commentRepository.save(c1);
 
-			System.out.println("✅ تم إدخال بيانات تجريبية (موظفين، تصنيفات، تذاكر، تعليق) بنجاح!");
+			System.out.println("Adding fake data done");
 		};
 	}
 }

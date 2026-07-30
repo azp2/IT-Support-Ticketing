@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 
 import com.IT.Support.Ticketing.System.project.service.NotificationService;
 
-// التطبيق الافتراضي (@Primary) لواجهة NotificationService: يُحقن تلقائيًا أينما لم يُحدد @Qualifier
 @Primary
 @Service("emailNotification")
 public class EmailNotificationService implements NotificationService {

@@ -1,17 +1,17 @@
 package com.IT.Support.Ticketing.System.project.controller;
 
-import com.IT.Support.Ticketing.System.project.entity.Ticket;
-import com.IT.Support.Ticketing.System.project.entity.TicketPriority;
-import com.IT.Support.Ticketing.System.project.service.TicketCategoryService;
-import com.IT.Support.Ticketing.System.project.service.EmployeeService;
-import com.IT.Support.Ticketing.System.project.service.TicketService;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.IT.Support.Ticketing.System.project.entity.Ticket;
+import com.IT.Support.Ticketing.System.project.entity.TicketPriority;
+import com.IT.Support.Ticketing.System.project.service.EmployeeService;
+import com.IT.Support.Ticketing.System.project.service.TicketCategoryService;
+import com.IT.Support.Ticketing.System.project.service.TicketService;
 
 @Controller
 @RequestMapping("/ui/tickets")
@@ -41,7 +41,6 @@ public class WebUIController {
         return "add-ticket"; 
     }
 
-    // كانت الفورم بدون action/method فعلي؛ هذا الـ endpoint يستقبل بيانات الفورم فعلًا وينشئ التذكرة
     @PostMapping("/new")
     public String submitAddTicketForm(@RequestParam String title,
                                        @RequestParam String description,

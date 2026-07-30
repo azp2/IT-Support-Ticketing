@@ -1,10 +1,9 @@
 package com.IT.Support.Ticketing.System.project.controller;
 
-import com.IT.Support.Ticketing.System.project.dto.TicketRequestDTO;
-import com.IT.Support.Ticketing.System.project.entity.Ticket;
-import com.IT.Support.Ticketing.System.project.entity.TicketStatus;
-import com.IT.Support.Ticketing.System.project.service.TicketService;
-import jakarta.validation.Valid;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,11 +12,24 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.WebDataBinder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Collectors;
+import com.IT.Support.Ticketing.System.project.dto.TicketRequestDTO;
+import com.IT.Support.Ticketing.System.project.entity.Ticket;
+import com.IT.Support.Ticketing.System.project.entity.TicketStatus;
+import com.IT.Support.Ticketing.System.project.service.TicketService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -29,7 +41,6 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    // Custom Validator/Binder بسيط: يزيل الفراغات الزائدة من حقول النصوص القادمة بالفورم قبل الربط
     @InitBinder
     public void initBinder(WebDataBinder binder) {
         binder.registerCustomEditor(String.class, new StringTrimmerEditor(true));
