@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "IT Support Ticketing System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "adminUser", "value": "admin_user" },
+    { "key": "agentUser", "value": "agent_ali" },
+    { "key": "employeeUser", "value": "emp_khalid" },
+    { "key": "password", "value": "password" }
+  ],
+  "item": [
+    {
+      "name": "GET all tickets (ADMIN)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tickets",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "POST create ticket (EMPLOYEE)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tickets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"VPN not connecting\",\n  \"description\": \"VPN client fails to connect from home network.\",\n  \"priority\": \"HIGH\",\n  \"employeeId\": 1,\n  \"categoryId\": 1\n}"
+        },
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{employeeUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "PUT update ticket (SUPPORT_AGENT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tickets/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"VPN not connecting - updated\",\n  \"description\": \"Escalated to network team.\",\n  \"status\": \"IN_PROGRESS\",\n  \"priority\": \"HIGH\"\n}"
+        },
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{agentUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "PATCH ticket status (SUPPORT_AGENT)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/api/tickets/1/status?status=RESOLVED",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{agentUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "DELETE ticket (ADMIN)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/tickets/3",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "GET ticket - 404 Not Found (non-existing id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tickets/999999",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{adminUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    },
+    {
+      "name": "GET summary - 403 Forbidden (EMPLOYEE not allowed)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/summary/tickets",
+        "auth": { "type": "basic", "basic": [
+          { "key": "username", "value": "{{employeeUser}}" },
+          { "key": "password", "value": "{{password}}" }
+        ]}
+      }
+    }
+  ]
+}

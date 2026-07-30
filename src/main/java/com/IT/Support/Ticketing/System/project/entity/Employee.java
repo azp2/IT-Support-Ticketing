@@ -28,6 +28,10 @@ public class Employee {
     
     private boolean active = true;
 
+    // يربط سجل الموظف باسم المستخدم في جدول users (لتطبيق قاعدة: الموظف يشوف تذاكره فقط)
+    @Column(name = "username")
+    private String username;
+
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -41,4 +45,6 @@ public class Employee {
     public void setDepartment(String department) { this.department = department; }
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
 }

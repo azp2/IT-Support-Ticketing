@@ -1,6 +1,7 @@
 package com.IT.Support.Ticketing.System.project.service.impl;
 
 import com.IT.Support.Ticketing.System.project.entity.Employee;
+import com.IT.Support.Ticketing.System.project.exception.ResourceNotFoundException;
 import com.IT.Support.Ticketing.System.project.repository.EmployeeRepository;
 import com.IT.Support.Ticketing.System.project.service.EmployeeService;
 import org.springframework.stereotype.Service;
@@ -32,7 +33,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found with id: " + id));
     }
 
     @Override
@@ -50,7 +51,18 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public Employee updateEmployeeStatus(Long id, boolean active) {
+        // PATCH جزئي: تفعيل/تعطيل الموظف فقط دون التأثير على باقي الحقول
+        Employee existingEmployee = getEmployeeById(id);
+        existingEmployee.setActive(active);
+        return employeeRepository.save(existingEmployee);
+    }
+
+    @Override
     public void deleteEmployee(Long id) {
+        if (!employeeRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Employee not found with id: " + id);
+        }
         employeeRepository.deleteById(id);
     }
 }

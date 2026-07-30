@@ -8,5 +8,6 @@ public interface EmployeeService {
     Employee getEmployeeById(Long id);
     List<Employee> getAllEmployees();
     Employee updateEmployee(Long id, Employee employeeDetails);
+    Employee updateEmployeeStatus(Long id, boolean active);
     void deleteEmployee(Long id);
 }

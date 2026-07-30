@@ -8,8 +8,7 @@
 <body>
     <div class="container">
         <h2>Create New Ticket</h2>
-        <!-- ملاحظة: بنربط النموذج بالـ API الخاص بالإضافة لاحقاً إذا دعت الحاجة، حالياً هذا مجرد تصميم -->
-        <form>
+        <form th:action="@{/ui/tickets/new}" method="post">
             <div class="form-group">
                 <label for="title">Title:</label>
                 <input type="text" id="title" name="title" required>
@@ -27,14 +26,17 @@
                     <option value="URGENT">Urgent</option>
                 </select>
             </div>
-            <!-- حقول Employee ID و Category ID مبسطة حالياً -->
-             <div class="form-group">
-                <label for="employeeId">Employee ID:</label>
-                <input type="number" id="employeeId" name="employeeId" required>
+            <div class="form-group">
+                <label for="employeeId">Employee:</label>
+                <select id="employeeId" name="employeeId" required>
+                    <option th:each="emp : ${employees}" th:value="${emp.id}" th:text="${emp.name} + ' (' + ${emp.employeeNumber} + ')'"></option>
+                </select>
             </div>
             <div class="form-group">
-                <label for="categoryId">Category ID:</label>
-                <input type="number" id="categoryId" name="categoryId" required>
+                <label for="categoryId">Category:</label>
+                <select id="categoryId" name="categoryId" required>
+                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                </select>
             </div>
             <button type="submit" class="btn">Submit Ticket</button>
             <a th:href="@{/ui/tickets}" class="btn cancel-btn">Cancel</a>

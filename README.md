@@ -32,7 +32,44 @@ To run the application and MySQL in Podman containers on the same network:
 ## 6. API Documentation & Testing
 * **Swagger UI:** `http://localhost:8081/swagger-ui.html`
 * **Actuator (Health/Info):** `http://localhost:8081/actuator`
+* **Postman Collection:** `docs/IT-Support-Ticketing.postman_collection.json`
 * **Demo Users:** 
   * Username: `admin_user` | Password: `password` | Role: ADMIN
-  * Username: `agent_ali` | Password: `password` | Role: SUPPORT_AGENT
-  * Username: `emp_khalid` | Password: `password` | Role: EMPLOYEE
+  * Username: `agent_ali` | Password: `password` | Role: SUPPORT_AGENT (linked to employee EMP-1003)
+  * Username: `emp_khalid` | Password: `password` | Role: EMPLOYEE (linked to employee EMP-1001)
+  * Username: `emp_sara` | Password: `password` | Role: EMPLOYEE (linked to employee EMP-1002)
+
+Sample business data (3 employees, 3 categories, 3 tickets, 1 comment) is seeded automatically on first run
+via `DataInitializer` so the main flow can be demonstrated immediately.
+
+## 7. Business Rules (enforced in the service layer)
+* Employee number and email are unique (`EmployeeServiceImpl`), and employee number must follow the
+  `EMP-XXX` pattern, enforced by a custom `Validator` (`EmployeeValidator`) registered via `@InitBinder`.
+* Title and description are required on tickets (Bean Validation `@NotBlank`).
+* Priority and status only accept defined enum values (`TicketPriority`, `TicketStatus`).
+* **An employee can only view their own tickets.** `GET /api/tickets` and `GET /api/tickets/{id}` are
+  filtered/verified against the logged-in user for the `EMPLOYEE` role (`ADMIN`/`SUPPORT_AGENT` see everything).
+  A dedicated `GET /api/tickets/my` endpoint returns the current user's tickets directly.
+* Ticket category names must be unique (checked in `TicketCategoryServiceImpl`, not only via the DB constraint).
+* An inactive employee cannot open a new ticket.
+* Ticket update/status-change/delete are restricted to `ADMIN`/`SUPPORT_AGENT` (`@PreAuthorize`).
+* Employee management (`/api/employees/**`) is restricted to `ADMIN`/`SUPPORT_AGENT`.
+
+## 8. Notification Service (Spring Core: interface + 2 implementations)
+`NotificationService` has two implementations demonstrating `@Primary` and `@Qualifier`:
+* `EmailNotificationService` — `@Primary`, injected by default (used by `TicketServiceImpl` on ticket creation).
+* `SmsNotificationService` — bean name `smsNotification`, injected via `@Qualifier("smsNotification")`
+  (used by `TicketCommentServiceImpl` on new comments).
+
+## 9. Database Files
+* ERD: `docs/ERD.md`
+* Schema: `docs/schema.sql`
+* Sample data / CRUD / JOIN / aggregate / VIEW queries: `docs/queries.sql`
+
+## 10. Notes on fixes applied during review
+* `/api/employees/**` is now explicitly role-protected (previously fell through to any authenticated user).
+* `@EnableMethodSecurity` added so the existing `@PreAuthorize` on `SummaryController` actually takes effect.
+* Services now throw `ResourceNotFoundException` (→ HTTP 404) instead of a generic `RuntimeException` (→ 400)
+  when a record is missing.
+* The Thymeleaf "Add Ticket" form now submits to a real `POST /ui/tickets/new` handler and creates the ticket.
+* `Dockerfile` EXPOSE and `docker-compose.yml` default variable syntax fixed to match `server.port=8081`.

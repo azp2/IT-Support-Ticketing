@@ -10,6 +10,8 @@ public interface TicketService {
     Ticket getTicketById(Long id);
     List<Ticket> getAllTickets();
     List<Ticket> getTicketsByEmployeeId(Long employeeId);
+    List<Ticket> getMyTickets(String username);
+    boolean isTicketOwnedByUsername(Long ticketId, String username);
     List<Ticket> getTicketsByStatus(TicketStatus status);
     List<Ticket> getTicketsByPriority(TicketPriority priority);
     Ticket updateTicket(Long id, Ticket ticketDetails);

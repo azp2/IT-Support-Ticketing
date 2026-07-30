@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ticket-categories")
@@ -37,6 +38,11 @@ public class TicketCategoryController {
     @PutMapping("/{id}")
     public ResponseEntity<TicketCategory> updateCategory(@PathVariable Long id, @Valid @RequestBody TicketCategory category) {
         return ResponseEntity.ok(categoryService.updateCategory(id, category));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<TicketCategory> updateCategoryDescription(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(categoryService.updateCategoryDescription(id, body.get("description")));
     }
 
     @DeleteMapping("/{id}")

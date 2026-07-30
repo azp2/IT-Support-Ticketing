@@ -8,5 +8,6 @@ public interface TicketCategoryService {
     TicketCategory getCategoryById(Long id);
     List<TicketCategory> getAllCategories();
     TicketCategory updateCategory(Long id, TicketCategory categoryDetails);
+    TicketCategory updateCategoryDescription(Long id, String description);
     void deleteCategory(Long id);
 }
